@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FraudShield AI - Credit Card Fraud Detection</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar glass-sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-icon"><i class="bi bi-shield-check"></i></div>
+    <div class="brand-text"><h6>FraudShield</h6><small>AI Platform</small></div>
+    <button onclick="toggleSidebar()" style="background:none;border:none;color:#64748b;margin-left:auto;cursor:pointer;font-size:1rem"><i class="bi bi-layout-sidebar-inset"></i></button>
+  </div>
+  <div class="sidebar-menu">
+    <div class="sidebar-section">Main</div>
+    <a class="menu-item active" onclick="showPage('dashboard')"><span class="menu-icon"><i class="bi bi-grid-1x2-fill"></i></span><span class="menu-label">Dashboard</span><span class="menu-badge badge-live">LIVE</span></a>
+    <a class="menu-item" onclick="showPage('transactions')"><span class="menu-icon"><i class="bi bi-credit-card-2-front"></i></span><span class="menu-label">Transactions</span><span class="menu-badge">1.2k</span></a>
+    <a class="menu-item" onclick="showPage('fraud')"><span class="menu-icon"><i class="bi bi-robot"></i></span><span class="menu-label">Fraud Detection</span></a>
+    <a class="menu-item" onclick="showPage('monitoring')"><span class="menu-icon"><i class="bi bi-broadcast"></i></span><span class="menu-label">Live Monitoring</span><span class="menu-badge badge-live">LIVE</span></a>
+    <a class="menu-item" onclick="showPage('analytics')"><span class="menu-icon"><i class="bi bi-graph-up-arrow"></i></span><span class="menu-label">Analytics</span></a>
+    <div class="sidebar-section">Manage</div>
+    <a class="menu-item" onclick="showPage('customers')"><span class="menu-icon"><i class="bi bi-people-fill"></i></span><span class="menu-label">Customers</span></a>
+    <a class="menu-item" onclick="showPage('cards')"><span class="menu-icon"><i class="bi bi-credit-card-fill"></i></span><span class="menu-label">Cards</span></a>
+    <a class="menu-item" onclick="showPage('reports')"><span class="menu-icon"><i class="bi bi-file-earmark-bar-graph"></i></span><span class="menu-label">Reports</span></a>
+    <div class="sidebar-section">System</div>
+    <a class="menu-item" onclick="showPage('notifications')"><span class="menu-icon"><i class="bi bi-bell-fill"></i></span><span class="menu-label">Notifications</span><span class="menu-badge">8</span></a>
+    <a class="menu-item" onclick="showPage('settings')"><span class="menu-icon"><i class="bi bi-gear-fill"></i></span><span class="menu-label">Settings</span></a>
+    <a class="menu-item" onclick="showPage('help')"><span class="menu-icon"><i class="bi bi-question-circle-fill"></i></span><span class="menu-label">Help</span></a>
+    <a class="menu-item" onclick="toast('Logged out','See you soon!','info')" style="color:#f87171"><span class="menu-icon"><i class="bi bi-box-arrow-left"></i></span><span class="menu-label">Logout</span></a>
+  </div>
+  <div style="padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:.72rem;color:#475569;display:flex;align-items:center;gap:6px">
+    <span class="pulse-dot"></span><span>AI Engine Active v3.1.4</span>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main-content" id="mainContent">
+  <!-- TOPBAR -->
+  <div class="topbar glass-top" id="topbar">
+    <button class="mobile-toggle topbar-btn" onclick="document.getElementById('sidebar').classList.toggle('mobile-open')"><i class="bi bi-list"></i></button>
+    <div class="topbar-search">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Search transactions, customers..." id="globalSearch">
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
+      <span id="liveClock" style="font-size:.78rem;color:#94a3b8;white-space:nowrap"></span>
+      <button class="topbar-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle Theme"><i class="bi bi-moon-stars-fill"></i></button>
+      <div class="position-relative">
+        <button class="topbar-btn" onclick="showPage('notifications')"><i class="bi bi-bell-fill"></i><span class="badge-dot">8</span></button>
+      </div>
+      <div class="dropdown">
+        <button class="topbar-btn" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i></button>
+        <ul class="dropdown-menu dropdown-menu-end" style="background:rgba(15,15,30,.97);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px">
+          <li style="padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px"><strong style="font-size:.82rem">Alex Morgan</strong><br><small style="color:#64748b">alex@fraudshield.ai</small></li>
+          <li><a class="dropdown-item" style="color:#94a3b8;border-radius:8px;font-size:.82rem" onclick="showPage('settings')"><i class="bi bi-gear me-2"></i>Settings</a></li>
+          <li><a class="dropdown-item" style="color:#f87171;border-radius:8px;font-size:.82rem" onclick="toast('Logged out','Goodbye!','info')"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT -->
+  <div class="page-body" id="pageBody"></div>
+</div>
+
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="bi bi-arrow-up"></i></button>
+
+<!-- Toast Container -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
